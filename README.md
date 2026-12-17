@@ -8,7 +8,7 @@ This is the plain Terraform edition: no Ruby or extra tooling, just `terraform` 
 
 ## What it creates
 
-- **Network:** VPC with public and private subnets, Internet Gateway, and an optional NAT gateway (one shared, or one per AZ).
+- **Network:** VPC with public and private subnets, Internet Gateway, and an optional NAT gateway (off by default; one shared, or one per AZ, if you move the instance to a private subnet).
 - **Instance:** an Ubuntu EC2 instance (latest Ubuntu AMI from SSM, or your own AMI), bootstrapped by a `user_data` bash script. Encrypted gp3 root volume, IMDSv2 only, optional Elastic IP, in a public or private subnet.
 - **Access:** AWS Systems Manager Session Manager by default, so you don't need to open port 22. SSH is optional, with a key pair and an explicit list of allowed CIDRs.
 - **Routing:** an Application Load Balancer with HTTP, optional HTTPS (TLS 1.3 policy) and an HTTP to HTTPS redirect, plus an optional Route53 alias record.
@@ -126,7 +126,7 @@ With a certificate, HTTP redirects to HTTPS. Set `http_redirect_to_https = false
 
 ## What it costs
 
-See [docs/costs.md](docs/costs.md) for rough monthly numbers. The short version: a small dev environment is roughly $45 a month without a NAT gateway, or about $80 with one, before traffic. The load balancer and NAT gateway cost more than a small instance.
+See [docs/costs.md](docs/costs.md) for rough monthly numbers. The short version: a small dev environment is roughly $45 a month before traffic. The NAT gateway is off by default; turning it on adds about $37. The load balancer costs more than a small instance.
 
 ## Need help?
 
