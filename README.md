@@ -9,7 +9,7 @@ This is the plain Terraform edition: no Ruby or extra tooling, just `terraform` 
 ## What it creates
 
 - **Network:** VPC with public and private subnets, Internet Gateway, and an optional NAT gateway (off by default; one shared, or one per AZ, if you move the instance to a private subnet).
-- **Instance:** an Ubuntu EC2 instance (latest Ubuntu AMI from SSM, or your own AMI), bootstrapped by a `user_data` bash script. Encrypted gp3 root volume, IMDSv2 only, optional Elastic IP, in a public or private subnet.
+- **Instance:** an Ubuntu 24.04 LTS EC2 instance (latest Canonical AMI from SSM, or your own `ami_id`), bootstrapped by a `user_data` bash script. Encrypted gp3 root volume, IMDSv2 only, optional Elastic IP, in a public or private subnet.
 - **Access:** AWS Systems Manager Session Manager by default, so you don't need to open port 22. SSH is optional, with a key pair and an explicit list of allowed CIDRs.
 - **Routing:** an Application Load Balancer with HTTP, optional HTTPS (TLS 1.3 policy) and an HTTP to HTTPS redirect, plus an optional Route53 alias record.
 - **Prod defaults:** in the `prod` environment, instance termination protection, detailed monitoring and load balancer deletion protection are on unless you turn them off.

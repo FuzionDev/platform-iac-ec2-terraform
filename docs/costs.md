@@ -16,5 +16,5 @@ Approximate us-east-1 on-demand prices, checked December 2026, before traffic an
 
 - Leave `enable_nat_gateway = false` (the default) unless you move the instance to a private subnet. It runs in a public subnet and reaches the internet directly.
 - Set `create_eip = false` if nothing needs a fixed address for the instance. Traffic arrives through the load balancer anyway.
-- Graviton instances (`t4g`) are about 20% cheaper. Switch the AMI parameter to the arm64 Ubuntu image when you do.
+- Graviton instances (`t4g`) are about 20% cheaper. Set `ubuntu_ami_ssm_parameter` to the arm64 image (`/aws/service/canonical/ubuntu/server/24.04/stable/current/arm64/hvm/ebs-gp3/ami-id`) when you do.
 - A one-year Savings Plan or Reserved Instance cuts the instance cost by roughly a third, once the size is settled.
