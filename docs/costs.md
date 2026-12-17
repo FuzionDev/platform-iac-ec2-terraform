@@ -1,0 +1,20 @@
+# Rough monthly cost
+
+Approximate us-east-1 on-demand prices, checked December 2026, before traffic and data transfer. Prices change and differ by region, so always confirm with the [AWS Pricing Calculator](https://calculator.aws/).
+
+| Item | Unit price | Small dev | Small prod |
+| --- | --- | --- | --- |
+| EC2 instance | t3.micro $0.0104 per hour, t3.small $0.0208 per hour | ~$8 (t3.micro) | ~$15 (t3.small) |
+| EBS gp3 root volume, 30 GB | $0.08 per GB | ~$2.40 | ~$2.40 |
+| Application Load Balancer | $0.0225 per hour + LCUs | ~$17 to $22 | ~$22+ |
+| Public IPv4 addresses (ALB, Elastic IP) | $0.005 per hour each | ~$11 (three) | ~$11 (three) |
+| NAT gateway (optional) | $0.045 per hour + $0.045 per GB | ~$33 + $3.65 for its IP, or $0 if off | ~$37 if on |
+| Detailed monitoring (on in prod) | about $0.30 per metric | off | ~$2 |
+| **Total** | | **~$40 to $45 without NAT, ~$80 with** | **~$55 without NAT, ~$90 with** |
+
+## Ways to spend less
+
+- The instance runs in a public subnet by default, so it doesn't need a NAT gateway. Set `enable_nat_gateway = false` unless you move it to a private subnet.
+- Set `create_eip = false` if nothing needs a fixed address for the instance. Traffic arrives through the load balancer anyway.
+- Graviton instances (`t4g`) are about 20% cheaper. Switch the AMI parameter to the arm64 Ubuntu image when you do.
+- A one-year Savings Plan or Reserved Instance cuts the instance cost by roughly a third, once the size is settled.
