@@ -10,7 +10,8 @@ Approximate us-east-1 on-demand prices, checked December 2026, before traffic an
 | Public IPv4 addresses (ALB, Elastic IP) | $0.005 per hour each | ~$11 (three) | ~$11 (three) |
 | NAT gateway (off by default) | $0.045 per hour + $0.045 per GB | $0 (~$37 with its IP if turned on) | $0 (~$37 if turned on) |
 | Detailed monitoring (on in prod) | about $0.30 per metric | off | ~$2 |
-| **Total** | | **~$40 to $45** (~$80 with NAT) | **~$55** (~$90 with NAT) |
+| VPC flow logs (on in prod) | $0.50 per GB ingested, $0.03 per GB stored | off | ~$1 to $3 |
+| **Total** | | **~$40 to $45** (~$80 with NAT) | **~$57** (~$92 with NAT) |
 
 ## Ways to spend less
 

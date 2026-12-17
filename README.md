@@ -12,7 +12,7 @@ This is the plain Terraform edition: no Ruby or extra tooling, just `terraform` 
 - **Instance:** an Ubuntu 24.04 LTS EC2 instance (latest Canonical AMI from SSM, or your own `ami_id`), bootstrapped by a `user_data` bash script. Encrypted gp3 root volume, IMDSv2 only, optional Elastic IP, in a public or private subnet.
 - **Access:** AWS Systems Manager Session Manager by default, so you don't need to open port 22. SSH is optional, with a key pair and an explicit list of allowed CIDRs.
 - **Routing:** an Application Load Balancer with HTTP, optional HTTPS (TLS 1.3 policy) and an HTTP to HTTPS redirect, plus an optional Route53 alias record.
-- **Prod defaults:** in the `prod` environment, instance termination protection, detailed monitoring and load balancer deletion protection are on unless you turn them off.
+- **Prod defaults:** in the `prod` environment, instance termination protection, detailed monitoring, VPC flow logs and load balancer deletion protection are on unless you turn them off.
 
 ## Layout
 
@@ -58,9 +58,12 @@ These settings default to `null`, which means on in `prod` and off everywhere el
 termination_protection  = true   # block terminating the instance through the API
 detailed_monitoring     = true   # one-minute CloudWatch metrics
 alb_deletion_protection = true   # block deleting the load balancer
+enable_flow_logs        = true   # VPC flow logs to CloudWatch
 ```
 
 To destroy a prod environment, set them to `false` and apply first.
+
+VPC flow logs go to the CloudWatch log group `/vpc/<name>-<env>/flow-logs` and are kept for `flow_logs_retention_days` (30 by default). They cost about $0.50 per GB ingested, usually a few dollars a month for a small app.
 
 ## Configuring the instance
 
@@ -113,7 +116,7 @@ With a certificate, HTTP redirects to HTTPS. Set `http_redirect_to_https = false
 
 ## CI/CD
 
-- `.github/workflows/ci.yml` checks formatting, validates the stack and bootstrap, and runs Checkov (report-only).
+- `.github/workflows/ci.yml` checks formatting, validates the stack and bootstrap, and runs Checkov (report-only). Findings that are by design in a public web template (internet-facing load balancer, HTTP before a certificate is set, outbound access to any address) are skipped inline with `#checkov:skip` comments that give the reason.
 - `.github/workflows/deploy.yml` plans or applies one environment through a GitHub OIDC role. Set the repository variables `AWS_ROLE_TO_ASSUME` and `TF_STATE_BUCKET`, and add required reviewers to the `prod` environment.
 
 ## Security notes
